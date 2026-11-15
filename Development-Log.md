@@ -361,9 +361,7 @@ Add an × button to requirement cards, with confirmation and error handling.
 
 #### Commit
 
-`feat: add endpoint to delete requirements and related test data`
-
-Commit link: add after committing.
+[29eee46 — feat: add endpoint to delete requirements and related test data](https://github.com/OisinForde05/qa-agent/commit/29eee466c070b5f875fa583469d22cef5bb2711f)
 
 ## Next steps as of 15 November 2026
 
