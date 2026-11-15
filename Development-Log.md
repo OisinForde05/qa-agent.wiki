@@ -1,6 +1,6 @@
 # QA-Agent Development Log
 
-> Retrospective log compiled on 13 November 2026 from commit history and development notes, with ChatGPT assistance. Weeks run Monday to Sunday. Commit dates indicate when changes were committed, rather than every day on which work occurred. Testing details reflect recorded checks. The current week is incomplete.
+> Retrospective log compiled on 15 November 2026 from commit history and development notes, with ChatGPT assistance. Weeks run Monday to Sunday. Commit dates indicate when changes were committed, rather than every day on which work occurred. Testing details reflect recorded checks. The current week is incomplete.
 
 ## Week 1: 14–20 September 2026
 
@@ -283,8 +283,6 @@ The Jira client provided groundwork for importing requirements. A complete Jira-
 
 ## Week 9: 9–15 November 2026
 
-> Progress recorded through 13 November.
-
 ### Work completed
 
 - Added expandable requirement cards.
@@ -327,10 +325,50 @@ The Jira client provided groundwork for importing requirements. A complete Jira-
 | 11 November | [c60483e](https://github.com/OisinForde05/qa-agent/commit/c60483e) | feat: add endpoint to delete saved test cases |
 | 12 November | [d49c8ed](https://github.com/OisinForde05/qa-agent/commit/d49c8ed) | feat: add delete action to saved test case cards |
 
-## Next steps as of 13 November 2026
+### Requirement deletion backend — 15 November 2026
 
-- Add an endpoint to delete a requirement and its related generations and test cases.
-- Verify that deleting one requirement leaves other requirements untouched.
+#### Implementation
+
+- Added `DELETE /api/requirements/{id}`.
+- Added a deletion service that removes saved generations before deleting their requirement.
+- Used the existing entity relationships to remove associated test cases, requirement issues, steps and preconditions.
+- Wrapped deletion in a transaction to avoid partially deleting the data if an operation fails.
+- Added responses for successful deletion, missing requirements and database conflicts.
+- Added automated tests covering related-data deletion, preservation of another requirement, requirements without generations and missing IDs.
+
+#### AI assistance and review
+
+- Used ChatGPT to draft the service, controller and tests.
+- The implementation follows the existing repository and entity structure.
+- Local compilation and test results still need to be checked before marking the change complete.
+
+#### Verification
+
+- Pending: run `.\mvnw.cmd clean verify`.
+- Pending: record the actual result and any changes needed.
+
+#### Concepts covered
+
+- Transactions and rollback.
+- Parent and child database relationships.
+- Cascading deletion.
+- HTTP DELETE responses.
+- Checking that deletion does not affect unrelated records.
+
+#### Next step
+
+Add an × button to requirement cards, with confirmation and error handling.
+
+#### Commit
+
+`feat: add endpoint to delete requirements and related test data`
+
+Commit link: add after committing.
+
+## Next steps as of 15 November 2026
+
+- Complete and verify the requirement deletion endpoint.
+- Confirm that deletion removes related data and leaves other requirements untouched.
 - Add an × button and confirmation to requirement cards.
 - Remove the card only after the backend confirms deletion.
 - Continue the Jira import workflow.
