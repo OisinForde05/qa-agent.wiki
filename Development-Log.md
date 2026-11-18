@@ -1,6 +1,6 @@
 # QA-Agent Development Log
 
-> Retrospective log compiled on 15 November 2026 from commit history and development notes, with ChatGPT assistance. Weeks run Monday to Sunday. Commit dates indicate when changes were committed, rather than every day on which work occurred. Testing details reflect recorded checks. The current week is incomplete.
+> Retrospective log compiled on 18 November 2026 from commit history and development notes, with ChatGPT assistance. Weeks run Monday to Sunday. Commit dates indicate when changes were committed, rather than every day on which work occurred. Testing details reflect recorded checks. The current week is incomplete.
 
 ## Week 1: 14–20 September 2026
 
@@ -370,6 +370,15 @@ Add an × button to requirement cards, with confirmation and error handling.
 - Add an × button and confirmation to requirement cards.
 - Remove the card only after the backend confirms deletion.
 - Continue the Jira import workflow.
+- Update this log weekly with progress, AI assistance, verification and commit links.
+
+## Next steps as of 18 November 2026
+
+- Complete and verify improved Gemini error messages and request timing logs.
+- Investigate recurring Gemini timeouts and service-unavailable responses.
+- Check that the frontend exits its loading state and allows another attempt after generation fails.
+- Prepare a repeatable demonstration for the December review, including saved examples if Gemini is unavailable.
+- Continue the Jira import workflow once generation error handling is reliable.
 - Update this log weekly with progress, AI assistance, verification and commit links.
 
 Earlier weekly plans have not been reconstructed from later commits, because later implementation does not establish what was planned at the time.
