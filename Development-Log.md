@@ -381,4 +381,14 @@ Add an × button to requirement cards, with confirmation and error handling.
 - Continue the Jira import workflow once generation error handling is reliable.
 - Update this log weekly with progress, AI assistance, verification and commit links.
 
+## Next steps as of 22 November 2026
+
+- Rerun frontend tests, build and lint after the dependency update; npm audit now reports zero known vulnerabilities.
+- Commit the seven generation failure-recovery tests and record the verification results.
+- Continue Jira integration by mapping retrieved ticket data into a requirement preview.
+- Add and verify the Jira preview endpoint before connecting it to the frontend.
+- Continue monitoring live Gemini failures; simulated frontend tests do not establish provider reliability.
+- Prepare a repeatable December demonstration, including clearly labelled saved examples if Gemini is unavailable.
+- Update this log weekly with progress, AI assistance, verification and commit links.
+
 Earlier weekly plans have not been reconstructed from later commits, because later implementation does not establish what was planned at the time.
