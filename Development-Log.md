@@ -1,394 +1,405 @@
 # QA-Agent Development Log
 
-> Retrospective log compiled on 18 November 2026 from commit history and development notes, with ChatGPT assistance. Weeks run Monday to Sunday. Commit dates indicate when changes were committed, rather than every day on which work occurred. Testing details reflect recorded checks. The current week is incomplete.
+**Oisin Forde** · Updated 26 December 2026 · [48 commits on `main`](https://github.com/OisinForde05/qa-agent/commits/main/)
 
-## Week 1: 14–20 September 2026
+QA-Agent now lets a user enter a requirement manually or import a Jira ticket, review the details and save them in PostgreSQL. Gemini generates draft test cases that the user can edit, approve or reject. The latest change separates clearly labelled acceptance criteria from the rest of a Jira description.
+
+[September](#week-1) · [October](#week-3) · [November](#week-8) · [December](#week-13) · [Latest week](#week-15) · [Next steps](#next-steps)
+
+This retrospective log follows Monday-to-Sunday weeks. Commit dates show when changes entered Git. Verification notes draw on development records and local test reports. Week 15 covers work through Saturday, 26 December.
+
+## Week 1
+
+**14–20 September 2026 · Repository setup**
 
 ### Work completed
 
-- Created the QA-Agent repository.
-- Added the initial folders for the frontend, backend, AI service, demo application, documentation and Docker configuration.
-- Added `.gitignore` rules and an example environment configuration.
+I created the QA-Agent repository and set up folders for the frontend, backend, AI service, demo application, documentation and Docker configuration. I also added an example environment file and rules for keeping credentials and generated files out of Git.
 
 ### Verification and challenges
 
-- Checked the repository status after setup and confirmed a clean working tree.
+I checked the repository after setup and confirmed the working tree was clean.
 
 ### AI assistance
 
-- Used ChatGPT for guidance on the project structure, environment configuration and development workflow.
+ChatGPT helped me plan the folder structure and environment configuration.
 
-### Concepts covered
-
-- Repository organisation.
-- Environment variables.
-- Keeping credentials and generated files out of source control.
+**Concepts covered**  
+Git, project structure and environment variables.
 
 ### Commits
 
 | Date | Commit | Change |
 | --- | --- | --- |
-| 16 September | [5b961a3](https://github.com/OisinForde05/qa-agent/commit/5b961a3) | Initial commit |
-| 16 September | [65f3765](https://github.com/OisinForde05/qa-agent/commit/65f3765) | Initialize QA-Agent project |
+| 16 September | [`5b961a3`](https://github.com/OisinForde05/qa-agent/commit/5b961a34d68ea50b2172bbd3c88751b7932f78f5) | Initial commit |
+| 16 September | [`65f3765`](https://github.com/OisinForde05/qa-agent/commit/65f3765f4d78d49169bada5cecabfd74d1cf4f85) | Initialize QA-Agent project |
 
-## Week 2: 21–27 September 2026
+## Week 2
 
-### Recorded progress
+**21–27 September 2026 · No recorded commits**
 
-No commits appear for this week in the available history. This does not necessarily mean no work took place, but research, planning or meetings would need separate dated notes.
+There were no commits on `main` this week. I have no dated notes for testing or AI use during this period.
 
-No testing or AI-use details have been assigned to this week.
+## Week 3
 
-## Week 3: 28 September–4 October 2026
+**28 September–4 October 2026 · First working services**
 
 ### Work completed
 
-- Initialised the React and TypeScript frontend.
-- Initialised the Spring Boot backend.
-- Added a frontend indicator showing the backend connection status.
-- Created an initial Python AI service with a health endpoint.
-- Added development references and a service startup guide.
-- Converted the startup guide to Markdown.
+I set up the React and TypeScript frontend and the Spring Boot backend. The frontend could display the backend’s connection status. I also created a Python AI service with a health endpoint and documented how to start each service.
 
 ### Verification and challenges
 
-- Ran Maven clean verification successfully.
-- Ran the frontend build and lint checks successfully.
-- Investigated an early Spring application-configuration test failure.
-- The reported disappearance of compiled files was investigated, but a definitive cause was not established in the development notes.
+An early Spring Boot test could not find the application configuration. Maven verification later passed with Java 21, as did the frontend build and lint checks. I could not confirm what caused the compiled files to disappear during the earlier build.
 
 ### AI assistance
 
-- Used ChatGPT for setup instructions, code explanations and troubleshooting.
-- Used Copilot to investigate the backend test failure.
-- Ran commands locally and reviewed their output.
+ChatGPT helped explain the setup. I used Copilot to investigate the failing test and checked the command output locally.
 
-### Concepts covered
-
-- Frontend and backend responsibilities.
-- HTTP health checks.
-- Java 21 configuration.
-- Maven and npm.
-- Reading build and test output.
+**Concepts covered**  
+HTTP health checks, Java 21, Maven and npm.
 
 ### Commits
 
 | Date | Commit | Change |
 | --- | --- | --- |
-| 2 October | [809d4b3](https://github.com/OisinForde05/qa-agent/commit/809d4b3) | feat: initialize React frontend |
-| 2 October | [fdb7afd](https://github.com/OisinForde05/qa-agent/commit/fdb7afd) | feat: initialize Spring Boot backend |
-| 2 October | [7c339c5](https://github.com/OisinForde05/qa-agent/commit/7c339c5) | feat: display backend connection status |
-| 3 October | [b5b85b0](https://github.com/OisinForde05/qa-agent/commit/b5b85b0) | docs: add development references |
-| 3 October | [e68de6f](https://github.com/OisinForde05/qa-agent/commit/e68de6f) | feat: initialise AI service with health endpoint |
-| 3 October | [24c8abd](https://github.com/OisinForde05/qa-agent/commit/24c8abd) | docs: add service startup guide |
-| 4 October | [307b31a](https://github.com/OisinForde05/qa-agent/commit/307b31a) | docs: format service startup guide as Markdown |
+| 2 October | [`809d4b3`](https://github.com/OisinForde05/qa-agent/commit/809d4b3a9db4ec50fdf6db6d7561c8fdbf3defc3) | feat: initialize React frontend |
+| 2 October | [`fdb7afd`](https://github.com/OisinForde05/qa-agent/commit/fdb7afd987b0e35204a34c58c2c0994ba7c64ac6) | feat: initialize Spring Boot backend |
+| 2 October | [`7c339c5`](https://github.com/OisinForde05/qa-agent/commit/7c339c5974558edd0e9e7d348755e1d2c9be7293) | feat: display backend connection status |
+| 3 October | [`b5b85b0`](https://github.com/OisinForde05/qa-agent/commit/b5b85b0cde89fb8400539bdcb99df53cb9a59dce) | docs: add development references |
+| 3 October | [`e68de6f`](https://github.com/OisinForde05/qa-agent/commit/e68de6f657be573335fed052723c63de0bd00d2f) | feat: initialise AI service with health endpoint |
+| 3 October | [`24c8abd`](https://github.com/OisinForde05/qa-agent/commit/24c8abdb88a4c73b2e8daef9c0128f34dad7c501) | docs: add service startup guide |
+| 4 October | [`307b31a`](https://github.com/OisinForde05/qa-agent/commit/307b31a984354d1bfaa8bd752018ad2284947b22) | docs: format service startup guide as Markdown |
 
-## Week 4: 5–11 October 2026
+## Week 4
+
+**5–11 October 2026 · Requirement submission**
 
 ### Work completed
 
-- Connected the Java backend to the AI service health endpoint.
-- Displayed the AI service connection status in the frontend.
-- Tidied the backend source layout and removed duplicate build files.
-- Added a requirement submission form and API.
-- Added validation and improved error messages.
-- Requirements were validated and previewed but were not saved at this stage.
+I connected Spring Boot to the Python health endpoint and displayed its status in React. I then added a form and API to validate and preview a requirement. At this stage, refreshing the page lost the preview.
 
 ### Verification and challenges
 
-The Copilot review recorded in the development notes reported:
-
-- Passing Maven verification and frontend build/lint checks.
-- Successful submissions with valid requirement data.
-- Rejection of missing, empty and whitespace-only fields.
-- Rejection of malformed JSON.
-- A browser check confirming a clear error when the backend was unavailable.
-
-These are recorded results from that review, rather than a new independent test run.
+The Copilot review reported that valid submissions worked and that the API rejected missing fields, blank values and malformed JSON. A browser check also showed a clear message when the backend was unavailable.
 
 ### AI assistance
 
-- Used ChatGPT to help develop and explain the requirement form and API.
-- Used Copilot to review the implementation and investigate error handling.
-- Reviewed the reported findings and the updated form code.
+ChatGPT helped with the form and API. I reviewed Copilot’s findings and the updated error handling.
 
-### Concepts covered
-
-- Client-side and server-side validation.
-- JSON requests and HTTP status codes.
-- Controlled React inputs.
-- Handling unavailable services.
+**Concepts covered**  
+Controlled inputs, server-side validation and HTTP responses.
 
 ### Commits
 
 | Date | Commit | Change |
 | --- | --- | --- |
-| 7 October | [d90b41c](https://github.com/OisinForde05/qa-agent/commit/d90b41c) | feat: connect backend to AI service health endpoint |
-| 10 October | [b41d86d](https://github.com/OisinForde05/qa-agent/commit/b41d86d) | chore: tidy backend source layout and remove duplicate build files |
-| 10 October | [e207efe](https://github.com/OisinForde05/qa-agent/commit/e207efe) | feat: display AI service connection status |
-| 10 October | [d97cdaf](https://github.com/OisinForde05/qa-agent/commit/d97cdaf) | feat: add requirement submission form and API |
-| 10 October | [5613805](https://github.com/OisinForde05/qa-agent/commit/5613805) | fix: report backend unavailability on requirement submission |
-| 10 October | [5245ab8](https://github.com/OisinForde05/qa-agent/commit/5245ab8) | fix: improve requirement submission error messages |
+| 7 October | [`d90b41c`](https://github.com/OisinForde05/qa-agent/commit/d90b41c365eb8c7989019dfbeca53fc6f9cccfa2) | feat: connect backend to AI service health endpoint |
+| 10 October | [`b41d86d`](https://github.com/OisinForde05/qa-agent/commit/b41d86d9f70885224484a5be25c9dc7ac58c0ed9) | chore: tidy backend source layout and remove duplicate build files |
+| 10 October | [`e207efe`](https://github.com/OisinForde05/qa-agent/commit/e207efee2c299c8dcf1a9c3c129ef41b623b481e) | feat: display AI service connection status |
+| 10 October | [`d97cdaf`](https://github.com/OisinForde05/qa-agent/commit/d97cdaf82e6d901868b73a59d8f9cb78c427cef8) | feat: add requirement submission form and API |
+| 10 October | [`5613805`](https://github.com/OisinForde05/qa-agent/commit/5613805b0082c42caf3fb83c45311b89bdfb593f) | fix: report backend unavailability on requirement submission |
+| 10 October | [`5245ab8`](https://github.com/OisinForde05/qa-agent/commit/5245ab8dfbdf3daf84ef3db8b60b9dabb35b03e2) | fix: improve requirement submission error messages |
 
-## Week 5: 12–18 October 2026
+## Week 5
+
+**12–18 October 2026 · Saving requirements in PostgreSQL**
 
 ### Work completed
 
-- Simplified the application to a single Java backend.
-- Removed the need for the separate Python AI service.
-- Added PostgreSQL persistence for requirements.
-- Added a frontend list of saved requirements.
-- Changed requirement submission from a temporary preview to stored data.
+I simplified the application to use one Spring Boot backend. I added PostgreSQL storage and displayed saved requirements in the frontend so users could return to them later.
 
 ### Verification and challenges
 
-- Confirmed a PostgreSQL connection using the application database user.
-- Investigated a failing application-context test caused by a missing requirements table.
-- Checked the migration setup and subsequently obtained a successful build.
+I confirmed the application could connect to PostgreSQL. A missing requirements table caused the application-context test to fail. I checked the database migrations and obtained a successful build.
 
 ### AI assistance
 
-- Used ChatGPT to discuss the simpler architecture.
-- Used AI guidance to understand persistence and diagnose the migration failure.
-- Ran database connection and build commands locally.
+I used ChatGPT to compare the architecture options and investigate the migration failure.
 
-### Concepts covered
-
-- Relational databases.
-- Entities and repositories.
-- Database migrations.
-- Reducing architectural complexity to fit the project scope.
+**Concepts covered**  
+Database migrations, entities and repositories.
 
 ### Commits
 
 | Date | Commit | Change |
 | --- | --- | --- |
-| 14 October | [22d8794](https://github.com/OisinForde05/qa-agent/commit/22d8794) | refactor: simplify application to a single backend |
-| 14 October | [6420e82](https://github.com/OisinForde05/qa-agent/commit/6420e82) | feat: persist requirements in PostgreSQL |
-| 14 October | [88ac597](https://github.com/OisinForde05/qa-agent/commit/88ac597) | feat: display saved requirements |
+| 14 October | [`22d8794`](https://github.com/OisinForde05/qa-agent/commit/22d879476752d1ecf1e5dfe9eccdd714e0885507) | refactor: simplify application to a single backend |
+| 14 October | [`6420e82`](https://github.com/OisinForde05/qa-agent/commit/6420e827bf9c3d31e4c22cd22f9de8757e626e3f) | feat: persist requirements in PostgreSQL |
+| 14 October | [`88ac597`](https://github.com/OisinForde05/qa-agent/commit/88ac597d96b425229642fa20ba5fb4347a42688b) | feat: display saved requirements |
 
-## Week 6: 19–25 October 2026
+## Week 6
+
+**19–25 October 2026 · Generating draft test cases**
 
 ### Work completed
 
-- Integrated Gemini with the Java backend.
-- Added draft test-case generation from saved requirements.
-- Returned requirement issues alongside structured test cases.
-- Generated cases contained preconditions, steps and expected results.
+I connected Spring Boot to Gemini. A saved requirement could now produce draft test cases with preconditions, steps and expected results. The response could also flag unclear requirements.
 
 ### Verification and challenges
 
-- Tested the generation endpoint using PowerShell.
-- A placeholder requirement produced clarification issues without invented test cases.
-- A task-creation requirement produced four cases covering valid input, trimming spaces, empty input and whitespace-only input.
-- Investigated a socket timeout and later obtained a successful generation response.
-- These checks demonstrated example responses; they were not a complete evaluation of generation quality.
+I tested the endpoint in PowerShell. A vague placeholder prompted clarification and produced no cases. A task-creation example produced four cases covering valid input, trimming spaces, empty input and whitespace-only input. I also investigated a socket timeout and later received a successful response.
 
 ### AI assistance
 
-- Used ChatGPT for integration guidance, response-validation explanations and troubleshooting.
-- Used Gemini within the application to generate draft cases.
-- Inspected the generated output against the submitted acceptance criteria.
+ChatGPT helped explain the integration and response validation. I compared Gemini’s drafts with the submitted acceptance criteria.
 
-### Concepts covered
-
-- External API integration.
-- Structured model output.
-- Timeouts and error handling.
-- Validating generated content.
-- Human review of AI-generated tests.
+**Concepts covered**  
+Structured model output, timeouts and human review.
 
 ### Commits
 
 | Date | Commit | Change |
 | --- | --- | --- |
-| 19 October | [a2108f4](https://github.com/OisinForde05/qa-agent/commit/a2108f4) | feat: generate draft test cases from saved requirements using Gemini |
+| 19 October | [`a2108f4`](https://github.com/OisinForde05/qa-agent/commit/a2108f4001b0c2ba2c4e2e07da1e57fcdc1b2f0f) | feat: generate draft test cases from saved requirements using Gemini |
 
-## Week 7: 26 October–1 November 2026
+## Week 7
+
+**26 October–1 November 2026 · Saving and retrieving test cases**
 
 ### Work completed
 
-- Added frontend controls for generating and displaying draft test cases.
-- Added persistence for generated test cases.
-- Added retrieval of saved results by requirement.
-- Established the basis for saved generation history.
+I added a Generate action to the frontend, displayed draft cases and saved the results against their requirement. Users could reopen an earlier generation without making another Gemini request.
 
 ### Verification and challenges
 
-- Encountered a backend restart failure, followed by confirmation that startup was successful.
-- Later development notes confirm that generated drafts survived persistence checks, although an exact date for that confirmation was not recorded here.
+After a failed restart, I confirmed the backend started successfully. Later checks confirmed that saved drafts could be retrieved.
 
 ### AI assistance
 
-- Used ChatGPT for incremental implementation guidance.
-- Used AI assistance to interpret backend startup output.
-- Ran the application locally and reported the observed results.
+I used ChatGPT to work through the changes and interpret the startup output.
 
-### Concepts covered
-
-- Asynchronous frontend requests.
-- Saving generated results.
-- Retrieving related database records.
-- Persistent data versus temporary UI state.
+**Concepts covered**  
+Asynchronous requests, related records and temporary interface state.
 
 ### Commits
 
 | Date | Commit | Change |
 | --- | --- | --- |
-| 27 October | [e63e018](https://github.com/OisinForde05/qa-agent/commit/e63e018) | feat: generate and display draft test cases in the frontend |
-| 30 October | [2b1d1d5](https://github.com/OisinForde05/qa-agent/commit/2b1d1d5) | feat: persist generated test cases and retrieve them by requirement |
+| 27 October | [`e63e018`](https://github.com/OisinForde05/qa-agent/commit/e63e01873d5be83aa54b79f468415472197cce12) | feat: generate and display draft test cases in the frontend |
+| 30 October | [`2b1d1d5`](https://github.com/OisinForde05/qa-agent/commit/2b1d1d533f12b47aa63cfe5c618c8c60155daa11) | feat: persist generated test cases and retrieve them by requirement |
 
-## Week 8: 2–8 November 2026
+## Week 8
+
+**2–8 November 2026 · Reviewing test cases and connecting Jira**
 
 ### Work completed
 
-- Added editing and review of saved test cases.
-- Added draft, approved and rejected review statuses.
-- Added Jira connection configuration and a ticket retrieval client.
-- Improved the page header, requirement form and test-case readability.
-- Corrected the cursor shown on disabled review buttons.
-
-The Jira client provided groundwork for importing requirements. A complete Jira-to-requirement workflow was not established by these commits.
+I added editing, approval and rejection for saved test cases. I also configured the Jira connection, built a client to retrieve tickets and improved the readability of the form and test cards.
 
 ### Verification and challenges
 
-- Investigated an application-context failure caused by a missing `RestClient.Builder` dependency.
-- Corrected a constructor syntax issue and obtained a successful build.
-- Confirmed that the saved review-status badge remained after refresh.
-- Clarified that the temporary review confirmation message was expected to disappear after refresh.
+I resolved a startup issue involving `RestClient.Builder` and corrected a constructor error. I checked that the review status stayed visible after refresh while the temporary confirmation message disappeared.
 
 ### AI assistance
 
-- Used ChatGPT for implementation guidance and interface changes.
-- Discussed dependency injection and the difference between saved status and temporary feedback.
-- Ran builds locally and manually checked the interface.
+ChatGPT helped with the interface changes and explained dependency injection and saved review states.
 
-### Concepts covered
-
-- Human approval of generated content.
-- Persistent review states.
-- Dependency injection.
-- Clear interface feedback.
+**Concepts covered**  
+Review status, dependency injection and user feedback.
 
 ### Commits
 
 | Date | Commit | Change |
 | --- | --- | --- |
-| 3 November | [8204ae3](https://github.com/OisinForde05/qa-agent/commit/8204ae3) | feat: add editing and review of saved test cases |
-| 6 November | [4818740](https://github.com/OisinForde05/qa-agent/commit/4818740) | chore: add Jira connection configuration |
-| 6 November | [5d81682](https://github.com/OisinForde05/qa-agent/commit/5d81682) | feat: add Jira ticket retrieval client |
-| 7 November | [4f4e8f4](https://github.com/OisinForde05/qa-agent/commit/4f4e8f4) | style: improve page header and requirement form layout |
-| 7 November | [470cc1b](https://github.com/OisinForde05/qa-agent/commit/470cc1b) | style: improve requirement and test case readability |
-| 7 November | [54b7bfc](https://github.com/OisinForde05/qa-agent/commit/54b7bfc) | fix: correct cursor for disabled test case buttons |
+| 3 November | [`8204ae3`](https://github.com/OisinForde05/qa-agent/commit/8204ae393bac75651cd5c27bfd58bf8c4ae05da8) | feat: add editing and review of saved test cases |
+| 6 November | [`4818740`](https://github.com/OisinForde05/qa-agent/commit/4818740c64ea63429630fae0da2f0bec3fffa3bb) | chore: add Jira connection configuration |
+| 6 November | [`5d81682`](https://github.com/OisinForde05/qa-agent/commit/5d816822329628970e009383c9e678c9ad8ad3f9) | feat: add Jira ticket retrieval client |
+| 7 November | [`4f4e8f4`](https://github.com/OisinForde05/qa-agent/commit/4f4e8f43808d30715b551ceb59095f55b4dc9023) | style: improve page header and requirement form layout |
+| 7 November | [`470cc1b`](https://github.com/OisinForde05/qa-agent/commit/470cc1b8d7fdab2f4fe54a1180f773323976a2de) | style: improve requirement and test case readability |
+| 7 November | [`54b7bfc`](https://github.com/OisinForde05/qa-agent/commit/54b7bfcbae493ad9d15cad2218a2814a8e9c8ef5) | fix: correct cursor for disabled test case buttons |
 
-## Week 9: 9–15 November 2026
+## Week 9
+
+**9–15 November 2026 · Startup and deletion controls**
 
 ### Work completed
 
-- Added expandable requirement cards.
-- Created a Windows backend startup script.
-- Automated Java 21 selection, environment configuration and credential prompts.
-- Added Gemini model selection to the startup script.
-- Added an endpoint for deleting individual saved test cases.
-- Added frontend deletion controls and a confirmation prompt.
-- Handled saved generations with no remaining test cases.
+I made saved requirements expandable and added a Windows startup script that selects Java 21, prompts for credentials and offers a choice of Gemini model. I added confirmation before deleting individual test cases. On 15 November I added `DELETE /api/requirements/{id}` to remove a requirement and its related test data in one transaction.
 
 ### Verification and challenges
 
-- Obtained a successful backend build after adding test-case deletion.
-- Confirmed that individual test-case deletion worked through the interface.
-- Investigated a Gemini 503 error occurring around the same time.
-- Identified temporary Gemini unavailability as a separate issue from deletion.
-- Whole-requirement deletion was requested but was not yet implemented in this commit history.
+I confirmed individual test-case deletion through the interface and investigated a separate Gemini 503 response. The requirement deletion tests cover related records, unrelated data, requirements with no generations and missing IDs. All three passed in the 26 December backend report.
 
 ### AI assistance
 
-- Used ChatGPT to help draft startup and deletion code.
-- Discussed PowerShell execution policies and Gemini error handling.
-- Ran the code locally and investigated whether deletion affected generation.
-- The lecturer recommended maintaining a weekly record of development progress and AI use.
+ChatGPT helped draft the script, deletion service, controller and tests. I checked the interface and investigated whether the Gemini error was related to deletion.
 
-### Concepts covered
-
-- Startup automation.
-- Related database records.
-- Deletion confirmation and feedback.
-- Distinguishing external service failures from application defects.
+**Concepts covered**  
+Transactions, rollback, related records and HTTP error handling.
 
 ### Commits
 
 | Date | Commit | Change |
 | --- | --- | --- |
-| 9 November | [c2e3777](https://github.com/OisinForde05/qa-agent/commit/c2e3777) | feat: add expandable saved requirement cards |
-| 10 November | [1507cc0](https://github.com/OisinForde05/qa-agent/commit/1507cc0) | chore: add backend startup script for Windows |
-| 10 November | [8b4e020](https://github.com/OisinForde05/qa-agent/commit/8b4e020) | feat: add Gemini model selection to startup script |
-| 11 November | [c60483e](https://github.com/OisinForde05/qa-agent/commit/c60483e) | feat: add endpoint to delete saved test cases |
-| 12 November | [d49c8ed](https://github.com/OisinForde05/qa-agent/commit/d49c8ed) | feat: add delete action to saved test case cards |
+| 9 November | [`c2e3777`](https://github.com/OisinForde05/qa-agent/commit/c2e3777223025bba9791ab23f60511d681f2a7ad) | feat: add expandable saved requirement cards |
+| 10 November | [`1507cc0`](https://github.com/OisinForde05/qa-agent/commit/1507cc07ba7d5eaee14a53d5dcf6e6904d620205) | chore: add backend startup script for Windows |
+| 10 November | [`8b4e020`](https://github.com/OisinForde05/qa-agent/commit/8b4e0200db22bbaf59ec71f24c7e8e4226b3e406) | feat: add Gemini model selection to startup script |
+| 11 November | [`c60483e`](https://github.com/OisinForde05/qa-agent/commit/c60483e5f6668e97aee63f8d6d9dd7e10a1e4d56) | feat: add endpoint to delete saved test cases |
+| 12 November | [`d49c8ed`](https://github.com/OisinForde05/qa-agent/commit/d49c8ed27acc55300ec0b9e3986f03cc0bbf36e9) | feat: add delete action to saved test case cards |
+| 15 November | [`29eee46`](https://github.com/OisinForde05/qa-agent/commit/29eee466c070b5f875fa583469d22cef5bb2711f) | feat: add endpoint to delete requirements and related test data |
 
-### Requirement deletion backend — 15 November 2026
+## Week 10
 
-#### Implementation
+**16–22 November 2026 · Recovering from failed requests**
 
-- Added `DELETE /api/requirements/{id}`.
-- Added a deletion service that removes saved generations before deleting their requirement.
-- Used the existing entity relationships to remove associated test cases, requirement issues, steps and preconditions.
-- Wrapped deletion in a transaction to avoid partially deleting the data if an operation fails.
-- Added responses for successful deletion, missing requirements and database conflicts.
-- Added automated tests covering related-data deletion, preservation of another requirement, requirements without generations and missing IDs.
+### Work completed
 
-#### AI assistance and review
+I added a delete button to each requirement card. The user must confirm deletion, and the card is removed only after the backend returns HTTP 204. I also added Gemini request timings and separate messages for timeouts, quota limits, authentication errors and service outages.
 
-- Used ChatGPT to draft the service, controller and tests.
-- The implementation follows the existing repository and entity structure.
-- Local compilation and test results still need to be checked before marking the change complete.
+### Verification and challenges
 
-#### Verification
+I ran seven frontend tests covering 503 and 504 responses, a non-JSON error, a network failure, retrying, duplicate clicks and a three-minute timeout. All seven passed. The frontend build and lint checks also passed. The tests simulated failures, so they could check recovery without depending on Gemini’s availability.
 
-- Pending: run `.\mvnw.cmd clean verify`.
-- Pending: record the actual result and any changes needed.
+### AI assistance
 
-#### Concepts covered
+ChatGPT drafted the Vitest and React Testing Library setup and recovery tests. I installed the dependencies, added the files and ran the checks locally.
 
-- Transactions and rollback.
-- Parent and child database relationships.
-- Cascading deletion.
-- HTTP DELETE responses.
-- Checking that deletion does not affect unrelated records.
+**Concepts covered**  
+Mocked requests, retry behaviour, preserving saved results and preventing duplicate submissions.
 
-#### Next step
+### Commits
 
-Add an × button to requirement cards, with confirmation and error handling.
+| Date | Commit | Change |
+| --- | --- | --- |
+| 17 November | [`110045d`](https://github.com/OisinForde05/qa-agent/commit/110045d25a844c122f4a6e92737483d6fa4eb0f8) | feat: add delete button to requirement cards |
+| 18 November | [`d03fa42`](https://github.com/OisinForde05/qa-agent/commit/d03fa423af516647c891d740b1c3faca3a9fbd7e) | fix: improve Gemini failure reporting and request timing |
+| 22 November | [`79f01ce`](https://github.com/OisinForde05/qa-agent/commit/79f01ce844b7b340fccf6ce87789325de50ba08d) | test: verify test generation failure recovery |
 
-#### Commit
+## Week 11
 
-[29eee46 — feat: add endpoint to delete requirements and related test data](https://github.com/OisinForde05/qa-agent/commit/29eee466c070b5f875fa583469d22cef5bb2711f)
+**23–29 November 2026 · Keeping the form usable during slow requests**
 
-## Next steps as of 15 November 2026
+### Work completed
 
-- Complete and verify the requirement deletion endpoint.
-- Confirm that deletion removes related data and leaves other requirements untouched.
-- Add an × button and confirmation to requirement cards.
-- Remove the card only after the backend confirms deletion.
-- Continue the Jira import workflow.
-- Update this log weekly with progress, AI assistance, verification and commit links.
+I kept saved requirement cards visible while the list refreshed. I added 30-second timeouts to requirement submission, test-case saves and review requests. I also updated the startup guide for the current application.
 
-## Next steps as of 18 November 2026
+### Verification and challenges
 
-- Complete and verify improved Gemini error messages and request timing logs.
-- Investigate recurring Gemini timeouts and service-unavailable responses.
-- Check that the frontend exits its loading state and allows another attempt after generation fails.
-- Prepare a repeatable demonstration for the December review, including saved examples if Gemini is unavailable.
-- Continue the Jira import workflow once generation error handling is reliable.
-- Update this log weekly with progress, AI assistance, verification and commit links.
+A timeout can occur after the server saves a change. The submission message now asks users to check the saved list before trying again, reducing the risk of a duplicate requirement.
 
-## Next steps as of 22 November 2026
+### AI assistance
 
-- Rerun frontend tests, build and lint after the dependency update; npm audit now reports zero known vulnerabilities.
-- Commit the seven generation failure-recovery tests and record the verification results.
-- Continue Jira integration by mapping retrieved ticket data into a requirement preview.
-- Add and verify the Jira preview endpoint before connecting it to the frontend.
-- Continue monitoring live Gemini failures; simulated frontend tests do not establish provider reliability.
-- Prepare a repeatable December demonstration, including clearly labelled saved examples if Gemini is unavailable.
-- Update this log weekly with progress, AI assistance, verification and commit links.
+ChatGPT helped draft the timeout handling and startup guide changes, including how to preserve edits while a request is pending.
 
-Earlier weekly plans have not been reconstructed from later commits, because later implementation does not establish what was planned at the time.
+**Concepts covered**  
+Request cancellation, uncertain save outcomes and preserving form state.
+
+### Commits
+
+| Date | Commit | Change |
+| --- | --- | --- |
+| 24 November | [`d879ce2`](https://github.com/OisinForde05/qa-agent/commit/d879ce2309e2ead6ddf16b72073f4c4109d6b0d5) | fix: preserve requirement cards during list refresh |
+| 25 November | [`8724f99`](https://github.com/OisinForde05/qa-agent/commit/8724f9963c514c5179d418f903ff195666c8e086) | fix: add timeouts to test case save and review requests |
+| 27 November | [`dc72d57`](https://github.com/OisinForde05/qa-agent/commit/dc72d571a178c6d1c958685ff2005916baf720fc) | fix: add timeout handling to requirement submission |
+| 29 November | [`2a18723`](https://github.com/OisinForde05/qa-agent/commit/2a187231d1b87db7af7c05710efca5deecfb9a50) | docs: update service startup guide for current application |
+
+## Week 12
+
+**30 November–6 December 2026 · Converting Jira tickets into previews**
+
+### Work completed
+
+I built a mapper that converts a Jira ticket into a preview containing the ticket key, title, description and acceptance criteria field. It handles plain text and Jira’s structured document format, including paragraphs, line breaks and lists.
+
+### Verification and challenges
+
+I added six tests for text formatting, lists, plain text, absent descriptions, missing required fields and unsupported content. The mapper reports unsupported content so users can check the original ticket. All six tests passed in the 26 December report.
+
+### AI assistance
+
+ChatGPT helped draft the preview record and mapper and explain how to handle structured Jira descriptions.
+
+**Concepts covered**  
+JSON parsing, Atlassian Document Format and input validation.
+
+### Commits
+
+| Date | Commit | Change |
+| --- | --- | --- |
+| 30 November | [`5268a5a`](https://github.com/OisinForde05/qa-agent/commit/5268a5ad27ff237dfdb1b0f225844b525980b991) | feat: map Jira tickets into requirement previews |
+
+## Week 13
+
+**7–13 December 2026 · Importing a Jira preview into the form**
+
+### Work completed
+
+I added `GET /api/jira/requirements/preview?ticketKey=…` and a ticket lookup form. I moved the preview into the requirement form so users could copy the title, description and acceptance criteria into editable fields. The title field receives focus after import.
+
+### Verification and challenges
+
+Importing a preview could overwrite an unfinished requirement. The form now asks before replacing existing text. Users can review the imported fields before saving to PostgreSQL.
+
+### AI assistance
+
+ChatGPT helped draft the Jira preview form. The draft was checked with simulated Jira responses. A live Jira import still needs a separate end-to-end check.
+
+**Concepts covered**  
+API integration, React callbacks, focus management and protecting unsaved edits.
+
+### Commits
+
+| Date | Commit | Change |
+| --- | --- | --- |
+| 8 December | [`9ef5d95`](https://github.com/OisinForde05/qa-agent/commit/9ef5d958ca0a25f08482b7180b6a4967f312fb03) | feat: add Jira requirement preview endpoint |
+| 9 December | [`93b8efc`](https://github.com/OisinForde05/qa-agent/commit/93b8efc0572c294f9056101cf06ff7f7b6da8fac) | feat: add Jira ticket preview form |
+| 12 December | [`90efbda`](https://github.com/OisinForde05/qa-agent/commit/90efbdade94c3a41a26ba8f08b1a0e14370715c0) | refactor: move Jira preview into requirement form |
+| 13 December | [`90c7e22`](https://github.com/OisinForde05/qa-agent/commit/90c7e22f3b9a1ecf2ca7657295d188151f1e2d2e) | feat: populate requirement fields from Jira preview |
+| 13 December | [`21c5e1e`](https://github.com/OisinForde05/qa-agent/commit/21c5e1ed9b51e30de100eb414a28770385e7614c) | feat: focus requirement form after Jira import |
+
+## Week 14
+
+**14–20 December 2026 · Restoring unfinished work**
+
+### Work completed
+
+I added a shared `useStoredInput` hook for the Jira ticket key, requirement title, description and acceptance criteria. These fields use browser `localStorage` so the user can resume a draft after refreshing the page.
+
+### Verification and challenges
+
+Clearing a field removes its stored value. A successful requirement submission clears the three requirement fields. If browser storage is unavailable, the form still accepts input for the current session.
+
+### AI assistance
+
+I used ChatGPT to clarify how the browser stores unfinished inputs and how this differs from cookies.
+
+**Concepts covered**  
+React hooks, browser storage and the difference between a local draft and a saved database record.
+
+### Commits
+
+| Date | Commit | Change |
+| --- | --- | --- |
+| 15 December | [`4b2cb85`](https://github.com/OisinForde05/qa-agent/commit/4b2cb85597e39be679c387f0d833433e692ce9a5) | feat: preserve unfinished requirement and Jira inputs |
+
+## Week 15
+
+**21–27 December 2026 · Extracting acceptance criteria from Jira**
+
+### Work completed
+
+I updated the Jira mapper to place acceptance criteria in their own field when a description contains introductory text, one **Acceptance Criteria** heading and a bulleted or numbered list. If the structure is unclear, the preview keeps the full description and leaves the criteria field empty.
+
+### Verification and challenges
+
+The 26 December Maven reports show 21 passing backend tests before this commit. After the change, all six existing mapper test methods and eight additional local checks passed. The extra checks covered two valid list formats and six cases where the original description should stay intact. These eight checks are separate from the committed test suite.
+
+### AI assistance
+
+I used ChatGPT to review the mapping logic. Codex ran the isolated mapper checks and helped compile this retrospective log from Git history and development notes.
+
+**Concepts covered**  
+Regular expressions, recognising structured lists and preserving ambiguous input.
+
+### Commits
+
+| Date | Commit | Change |
+| --- | --- | --- |
+| 26 December | [`9d03497`](https://github.com/OisinForde05/qa-agent/commit/9d0349772abe2a56360becb36e9454a16c1ddbe2) | feat: extract acceptance criteria from Jira descriptions |
+
+## Next steps
+
+- Add the eight local acceptance criteria checks to the mapper test suite and rerun the full backend verification.
+- Check the complete workflow with two live Jira tickets, one with a labelled list and one with an unstructured description. Confirm that the preview preserves the original text when the criteria are unclear.
+- Save the imported requirements, generate draft test cases and compare each expected result with its acceptance criterion. Record any missing criteria or unsupported assumptions.
